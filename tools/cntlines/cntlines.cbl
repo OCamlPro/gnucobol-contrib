@@ -24,6 +24,9 @@
 *> 20/09/25 vbc - 1.0.00  First written.
 *> 25/09/25 vbc - 1.0.01  Add activity marker but commented out as not needed
 *>                        here.
+*> 19/10/26 vbc - 1.0.02  Added count of source files counted and progress bar
+*>                        uncommented although doubt it will be seen for
+*>                        anything other than slow systems.
 *>
  environment             division.
  copy  "envdiv.cob".
@@ -62,6 +65,7 @@
  77  Total-Cnt           Binary-long unsigned value zeros.
  77  Current-Cnt         Binary-long unsigned value zeros.
  77  Disp-Total-Cnt      pic z,zzz,zz9 value zeros.
+ 77  Programs-Cnt        Binary-long unsigned value zeros.
  77  WS-Input-File-Name  pic x(48).   *> name from cnt-tmp recs
  77  WS-Find-Cmd         pic x(37)    value "find . -name '*.prn' | sort > cnt.tmp".
  77  Saved-Line-No       pic 9(6)     value zero.
@@ -69,11 +73,12 @@
  01  WS-Data.
      03  FS-StatusX.                              *>  File status returned from file ops
          05  FS-Status   pic 99.
- *>    03  WS-Stacked-Disp pic x(4)      value "|/-\".
- *>    03  WS-Stacked-Char redefines WS-Stacked-Disp
- *>                        pic x   occurs 4.
- *>    03  A               binary-char   value zero.
- *>
+*> next normally commented out
+     03  WS-Stacked-Disp pic x(4)      value "|/-\".
+     03  WS-Stacked-Char redefines WS-Stacked-Disp
+                         pic x   occurs 4.
+     03  A               binary-char   value zero.
+
 *>
 *> For FILE_EXIST intrinsic FUNCTION.
 *>
@@ -95,7 +100,7 @@
      set      ENVIRONMENT "COB_EXIT_WAIT"  to "N".
      initialise
               Current-Cnt
- *>             A
+              A   *> Normally commented out
               Total-Cnt.  *> JIC
      call     "SYSTEM" using WS-Find-Cmd.
      call     "CBL_CHECK_FILE_EXIST" using "cnt.tmp"
@@ -122,20 +127,26 @@
                        move     Total-Cnt to Disp-Total-Cnt
                        display  "Total Cobol lines found = " at 0301
                        display  Disp-Total-Cnt  at 0326
+                       move     Programs-Cnt to Disp-Total-Cnt
+                       display  "Number of Sources = " at 0501
+                       display  Disp-Total-Cnt  at 0521
                        display  space at 0801
                        close    File-Stream
 *> rem out the next line if you wish to keep this temp file
-                       CALL     "CBL_DELETE_FILE" USING "cnt.tmp"
+*>                       CALL     "CBL_DELETE_FILE" USING "cnt.tmp"
                        stop run
               end-read
               move     FS-Data to WS-Input-File-Name
               open     input Input-File
+              add      1 to Programs-Cnt
               move     zero to Current-Cnt
-  *>            add      1 to A
-  *>            if       A > 4
-  *>                     move     1 to A
-  *>            end-if
-  *>            display  WS-Stacked-Char (A) at 0508
+*> next five lines normally commented out
+              add      1 to A
+              if       A > 4
+                       move     1 to A
+              end-if
+              display  WS-Stacked-Char (A) at 0508
+*>
               perform  forever
                        read     Input-File at end
                                 close    Input-File
