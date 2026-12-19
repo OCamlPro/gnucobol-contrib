@@ -3,7 +3,8 @@ setlocal
 
 :: set env. variables for 32 or 64 bit
 :: call "C:\GC22\GC22-VBI-32bit\set_env.cmd"
-call "C:\GC22\GC22B-64bit\bin\cobenv.cmd"
+:: call "C:\GC22\GC22B-64bit\bin\cobenv.cmd"
+call "C:\gcprog\AAA_SET_ENV.cmd"
 
 :: set compiler parameters
 set "COBCOBJ=cobjapi.o fileselect.o imageio.o japilib.o"
@@ -103,6 +104,7 @@ cobc -x -free -Wno-unfinished %verbose% -I"%src_cobol_dir%" menu.cob            
 cobc -x -free -Wno-unfinished %verbose% -I"%src_cobol_dir%" mousebuttons.cob      %* %COBCOBJ% %COBCLIB% 
 cobc -x -free -Wno-unfinished %verbose% -I"%src_cobol_dir%" mouselistener.cob     %* %COBCOBJ% %COBCLIB% 
 cobc -x -free -Wno-unfinished %verbose% -I"%src_cobol_dir%" panel.cob             %* %COBCOBJ% %COBCLIB% 
+cobc -x -free -Wno-unfinished %verbose% -I"%src_cobol_dir%" panel2.cob            %* %COBCOBJ% %COBCLIB% 
 cobc -x -free -Wno-unfinished %verbose% -I"%src_cobol_dir%" popupmenu.cob         %* %COBCOBJ% %COBCLIB% 
 cobc -x -free -Wno-unfinished %verbose% -I"%src_cobol_dir%" print.cob             %* %COBCOBJ% %COBCLIB% 
 cobc -x -free -Wno-unfinished %verbose% -I"%src_cobol_dir%" radiobutton.cob       %* %COBCOBJ% %COBCLIB% 

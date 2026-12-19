@@ -105,6 +105,7 @@ cobc -x -free %verbose% -I"%src_cobol_dir%" menu.cob              %* %COBCOBJ% %
 cobc -x -free %verbose% -I"%src_cobol_dir%" mousebuttons.cob      %* %COBCOBJ% %COBCLIB% 
 cobc -x -free %verbose% -I"%src_cobol_dir%" mouselistener.cob     %* %COBCOBJ% %COBCLIB% 
 cobc -x -free %verbose% -I"%src_cobol_dir%" panel.cob             %* %COBCOBJ% %COBCLIB% 
+cobc -x -free %verbose% -I"%src_cobol_dir%" panel2.cob            %* %COBCOBJ% %COBCLIB% 
 cobc -x -free %verbose% -I"%src_cobol_dir%" popupmenu.cob         %* %COBCOBJ% %COBCLIB% 
 cobc -x -free %verbose% -I"%src_cobol_dir%" print.cob             %* %COBCOBJ% %COBCLIB% 
 cobc -x -free %verbose% -I"%src_cobol_dir%" radiobutton.cob       %* %COBCOBJ% %COBCLIB% 
