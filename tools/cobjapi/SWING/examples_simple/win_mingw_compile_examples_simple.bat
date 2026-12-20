@@ -67,6 +67,7 @@ cobc -x -free -Wno-unfinished %verbose% -I"%src_cobol_dir%" alert.cob           
 cobc -x -free -Wno-unfinished %verbose% -I"%src_cobol_dir%" borderlayout.cob      %* %COBCOBJ% %COBCLIB% 
 cobc -x -free -Wno-unfinished %verbose% -I"%src_cobol_dir%" borderpanel.cob       %* %COBCOBJ% %COBCLIB% 
 cobc -x -free -Wno-unfinished %verbose% -I"%src_cobol_dir%" button.cob            %* %COBCOBJ% %COBCLIB% 
+cobc -x -free -Wno-unfinished %verbose% -I"%src_cobol_dir%" button2.cob           %* %COBCOBJ% %COBCLIB% 
 cobc -x -free -Wno-unfinished %verbose% -I"%src_cobol_dir%" button-keylsnr.cob    %* %COBCOBJ% %COBCLIB% 
 cobc -x -free -Wno-unfinished %verbose% -I"%src_cobol_dir%" canvas.cob            %* %COBCOBJ% %COBCLIB% 
 cobc -x -free -Wno-unfinished %verbose% -I"%src_cobol_dir%" checkbox.cob          %* %COBCOBJ% %COBCLIB% 
@@ -97,6 +98,7 @@ cobc -x -free -Wno-unfinished %verbose% -I"%src_cobol_dir%" internalframe1.cob  
 cobc -x -free -Wno-unfinished %verbose% -I"%src_cobol_dir%" internalframe2.cob    %* %COBCOBJ% %COBCLIB% 
 cobc -x -free -Wno-unfinished %verbose% -I"%src_cobol_dir%" keylistener.cob       %* %COBCOBJ% %COBCLIB% 
 cobc -x -free -Wno-unfinished %verbose% -I"%src_cobol_dir%" label.cob             %* %COBCOBJ% %COBCLIB% 
+cobc -x -free -Wno-unfinished %verbose% -I"%src_cobol_dir%" label2.cob            %* %COBCOBJ% %COBCLIB% 
 cobc -x -free -Wno-unfinished %verbose% -I"%src_cobol_dir%" lines.cob             %* %COBCOBJ% %COBCLIB% 
 cobc -x -free -Wno-unfinished %verbose% -I"%src_cobol_dir%" list.cob              %* %COBCOBJ% %COBCLIB% 
 cobc -x -free -Wno-unfinished %verbose% -I"%src_cobol_dir%" listmultiple.cob      %* %COBCOBJ% %COBCLIB% 

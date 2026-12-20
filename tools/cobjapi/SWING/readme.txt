@@ -241,6 +241,49 @@ There are two useful COBOL copy files in the src_cobol directory:
 
 First compile and study the programs under examples_simple.
 
+HTML support with JLabel, JButton and JToolTip
+---------------------------------------------
+Java Swing supports HTML 3.2 and basic CSS.
+Here is an overview of the most useful HTML tags and CSS properties that work:
+
+1. Text Formatting
+- Bold
+- Italic
+- Underlined
+- Strikethrough
+- Superscript & Subscript
+- Font & Color (deprecated in modern HTML, but standard in Swing)
+
+2. Structure & Line Breaks
+- Line Break
+- Paragraph
+- Horizontal Rule
+- Headings
+- Alignment
+
+3. Lists & Tables (for Complex Layouts)
+- Bulleted Lists
+- Numbered Lists
+- Tables
+
+4. Inline CSS (Highly Recommended)
+Because Swing relies on HTML 3.2, font is allowed, but inline CSS via the style
+attribute is cleaner and more flexible. Supported properties include:
+- color
+- background-color
+- font-family, font-size, font-weight, font-style
+- text-decoration (underline, line-through)
+- margin, padding, border
+
+Key Limitations in Swing
+- No Modern HTML5 / CSS3: Features like Flexbox, Grid, border-radius 
+  (rounded corners), or modern selectors are not supported.
+- No JavaScript: script tags are completely ignored.
+- Links renders in blue and underlined, but it is not clickable in a
+  JLabel by default (you would need a MouseListener or a JEditorPane instead).
+- Images works, provided it points to a valid URL.
+
+
 Troubleshooting
 ---------------
 The J-SETDEBUG() function opens a debug window. Here you can see the
@@ -299,6 +342,10 @@ Program history, changes and bug fixes are listed in program headers.
 *****************************************************************************
 Date       Name / Change description
 ========== ==================================================================
+-----------------------------------------------------------------------------
+2026.12.20 Laszlo Erdos:
+           - button2.cob, label2.cob examples added.
+             HTML text with button and label.
 -----------------------------------------------------------------------------
 2026.12.19 Laszlo Erdos:
            - panel2.cob example added. 
